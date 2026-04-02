@@ -1,0 +1,86 @@
+---
+layout: default
+---
+<section class="page-hero">
+  <div class="container">
+    <p class="eyebrow">{{ page.category }}</p>
+    <h1>{{ page.title }}</h1>
+    <p class="page-hero__sub">by {{ page.author }}</p>
+  </div>
+</section>
+
+<div class="container">
+  <div class="book-detail">
+    <!-- Cover -->
+    <div class="book-cover-wrap">
+      {% if page.cover_image %}
+        <img src="{{ page.cover_image | relative_url }}" alt="{{ page.title }} cover">
+      {% else %}
+        <div style="aspect-ratio:3/4;background:var(--sand-deep);border-radius:var(--radius);display:flex;align-items:center;justify-content:center;">
+          <span style="font-size:3rem;">📖</span>
+        </div>
+      {% endif %}
+
+      <div class="book-meta">
+        {% if page.format %}
+        <div class="book-meta__row">
+          <span class="book-meta__label">Format</span>
+          <span class="book-meta__value">{{ page.format | join: ', ' }}</span>
+        </div>
+        {% endif %}
+        {% if page.pages %}
+        <div class="book-meta__row">
+          <span class="book-meta__label">Pages</span>
+          <span class="book-meta__value">{{ page.pages }}</span>
+        </div>
+        {% endif %}
+        {% if page.isbn %}
+        <div class="book-meta__row">
+          <span class="book-meta__label">ISBN</span>
+          <span class="book-meta__value">{{ page.isbn }}</span>
+        </div>
+        {% endif %}
+        {% if page.published %}
+        <div class="book-meta__row">
+          <span class="book-meta__label">Published</span>
+          <span class="book-meta__value">{{ page.published }}</span>
+        </div>
+        {% endif %}
+      </div>
+
+      <div class="book-buy-links">
+        {% if page.amazon_url %}
+          <a href="{{ page.amazon_url }}" class="btn btn--ink" target="_blank" rel="noopener">
+            Find on Amazon →
+          </a>
+        {% endif %}
+        {% if page.kindle_url %}
+          <a href="{{ page.kindle_url }}" class="btn btn--ghost" target="_blank" rel="noopener">
+            Kindle Edition →
+          </a>
+        {% endif %}
+        {% if page.goodreads_url %}
+          <a href="{{ page.goodreads_url }}" class="btn btn--ghost" target="_blank" rel="noopener">
+            View on Goodreads →
+          </a>
+        {% endif %}
+      </div>
+    </div>
+
+    <!-- Content -->
+    <div>
+      <div class="book-card__tags mb-2">
+        {% for tag in page.tags %}
+          <span class="tag">{{ tag }}</span>
+        {% endfor %}
+        {% if page.featured %}
+          <span class="tag tag--copper">Featured</span>
+        {% endif %}
+      </div>
+
+      <div class="prose">
+        {{ content }}
+      </div>
+    </div>
+  </div>
+</div>

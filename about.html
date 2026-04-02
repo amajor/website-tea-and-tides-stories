@@ -1,0 +1,107 @@
+---
+layout: default
+title: About
+description: Tea & Tides Stories was founded on the belief that the best stories transport us — through adventure, connection, and the timeless power of storytelling.
+permalink: /about/
+---
+
+<section class="page-hero">
+  <div class="container">
+    <p class="eyebrow">Our Story</p>
+    <h1>Built for Storytellers<br>&amp; Explorers</h1>
+    <p class="page-hero__sub">
+      Adventure, connection, and the timeless power of a good book.
+    </p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container--prose">
+    <div class="prose reveal">
+      <p>
+        Tea &amp; Tides Stories was founded on the belief that the best stories transport us — 
+        whether through a new perspective, an unforgettable journey, or a connection to the past.
+      </p>
+
+      <p>
+        Our books celebrate adventure, learning, and the enduring power of storytelling. We publish 
+        titles that travel with you: into new ports, new ideas, and new chapters of your own life.
+      </p>
+
+      <p>
+        Whether you're planning a journey on America's Great Loop, working remotely from a boat, 
+        or simply dreaming of a different kind of life — we're building a catalog that meets you 
+        wherever you are.
+      </p>
+
+      <div class="divider--ornament">
+        <span>🌊</span>
+      </div>
+
+      <h2>Who We Are</h2>
+
+      <p>
+        Tea &amp; Tides Stories is an independent publisher based (mostly) aboard <em>SV Fika</em>, 
+        a boat that has carried us from the Great Lakes down the East Coast, through the Bahamas, 
+        and back again. We write and publish from the water, which means our books come with a 
+        perspective that can't be faked.
+      </p>
+
+      <p>
+        We're a small operation with a big catalog in progress — and we're always looking for 
+        stories worth sharing.
+      </p>
+
+      <h2>What We Publish</h2>
+
+      <p>
+        We focus on nonfiction, journals, and guides — books that are genuinely useful or genuinely 
+        moving, ideally both. Our sweet spot is the intersection of adventure and practicality: 
+        the kind of book that belongs on a chart table, in a marina lounge, or tucked into a 
+        dinghy bag.
+      </p>
+    </div>
+  </div>
+</section>
+
+<section class="mission reveal">
+  <div class="container">
+    <p class="eyebrow" style="color:var(--tide-pale);margin-bottom:0.75rem;">Our Mission</p>
+    <h2>Stories that move people.</h2>
+    <p>
+      We believe that reading about adventure is the first step toward having one. 
+      Every book we publish is chosen because it does something to the reader — 
+      stirs something, teaches something, or unlocks something new.
+    </p>
+    <a href="/books/" class="btn btn--outline">Browse Our Books →</a>
+  </div>
+</section>
+
+<section class="section" style="background:var(--sand);border-top:1px solid var(--rule);">
+  <div class="container">
+    <div class="section-header reveal">
+      <p class="eyebrow">Our Network</p>
+      <h2>Part of Something Bigger</h2>
+      <p>Tea &amp; Tides Stories is one of several interconnected projects built around life afloat.</p>
+    </div>
+
+    <div class="network-grid">
+      {% for s in site.sister_sites %}
+        <a href="{{ s.url }}" class="network-card reveal" target="_blank" rel="noopener">
+          <div class="network-card__icon">
+            {% case s.name %}
+              {% when "Great Loop Books" %}📚
+              {% when "Loop Life Academy" %}⚓
+              {% when "Remote Work Afloat" %}💻
+              {% when "Sailing Fika" %}⛵
+              {% else %}🌊
+            {% endcase %}
+          </div>
+          <div class="network-card__name">{{ s.name }}</div>
+          <p class="network-card__desc">{{ s.description }}</p>
+          <span class="network-card__link">Visit →</span>
+        </a>
+      {% endfor %}
+    </div>
+  </div>
+</section>

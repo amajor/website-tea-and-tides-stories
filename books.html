@@ -1,0 +1,43 @@
+---
+layout: default
+title: Books
+description: Browse all books published by Tea & Tides Stories — nonfiction, journals, and guides for life on the water.
+permalink: /books/
+---
+
+<section class="page-hero">
+  <div class="container">
+    <p class="eyebrow">Our Catalog</p>
+    <h1>All Books</h1>
+    <p class="page-hero__sub">Nonfiction, journals, and guides for adventurers, cruisers, and curious minds.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+
+    <!-- Filter bar -->
+    <div class="filter-bar reveal">
+      <button class="filter-btn active" data-filter="all">All</button>
+      <button class="filter-btn" data-filter="Nonfiction">Nonfiction</button>
+      <button class="filter-btn" data-filter="Journal">Journal</button>
+      <button class="filter-btn" data-filter="Kids">Kids</button>
+      <button class="filter-btn" data-filter="eBook">eBook</button>
+      <button class="filter-btn" data-filter="Paperback">Paperback</button>
+    </div>
+
+    <div class="books-grid">
+      {% assign sorted_books = site.books | sort: 'order' %}
+      {% for book in sorted_books %}
+        <div class="reveal">
+          {% include book-card.html book=book %}
+        </div>
+      {% endfor %}
+    </div>
+
+    {% if site.books.size == 0 %}
+      <p class="text-center text-muted" style="padding:3rem 0;">Books coming soon. Check back shortly!</p>
+    {% endif %}
+
+  </div>
+</section>

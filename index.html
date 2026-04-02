@@ -1,0 +1,159 @@
+---
+layout: default
+title: Home
+description: Tea & Tides Stories — publishing books that fuel curiosity, spark adventure, and bring readers into new worlds.
+---
+
+<!-- ========== HERO ========== -->
+<section class="hero">
+  <div class="hero__bg" style="background-image: url('/assets/images/hero-bg.jpg');"></div>
+  <div class="hero__overlay"></div>
+
+  <div class="hero__content">
+    <p class="hero__eyebrow eyebrow">Tea &amp; Tides Stories</p>
+    <h1>Where Stories<br>Bring Us <em>Together.</em></h1>
+    <p class="hero__sub">
+      Stories that inspire adventure, spark curiosity, and connect us — whether on land or at sea.
+    </p>
+    <div class="hero__actions">
+      <a href="/books/" class="btn btn--primary">Explore Our Books</a>
+      <a href="/about/" class="btn btn--outline">Our Story →</a>
+    </div>
+  </div>
+
+  <div class="hero__wave"></div>
+</section>
+
+
+<!-- ========== FEATURED BOOKS ========== -->
+<section class="section">
+  <div class="container">
+    <div class="section-header reveal">
+      <p class="eyebrow">Our Catalog</p>
+      <h2>Books Worth Exploring</h2>
+      <p>Nonfiction, journals, and guides for life on the water and beyond.</p>
+    </div>
+
+    <div class="books-grid">
+      {% assign featured_books = site.books | where: "featured", true %}
+      {% if featured_books.size > 0 %}
+        {% for book in featured_books limit:3 %}
+          <div class="reveal" style="animation-delay: {{ forloop.index | times: 100 }}ms">
+            {% include book-card.html book=book %}
+          </div>
+        {% endfor %}
+      {% else %}
+        {% for book in site.books limit:3 %}
+          <div class="reveal">
+            {% include book-card.html book=book %}
+          </div>
+        {% endfor %}
+      {% endif %}
+    </div>
+
+    <div class="text-center mt-3 reveal">
+      <a href="/books/" class="btn btn--ghost">View All Books →</a>
+    </div>
+  </div>
+</section>
+
+
+<!-- ========== MISSION STRIP ========== -->
+<section class="mission reveal">
+  <div class="container">
+    <p class="eyebrow" style="color:var(--tide-pale);margin-bottom:0.75rem;">Our Belief</p>
+    <h2>The best stories transport us.</h2>
+    <p>
+      Finding books that capture the spirit of adventure, travel, and connection can be hard. 
+      That's why Tea &amp; Tides Stories is committed to publishing stories that move readers — 
+      and inspire their own journeys, wherever they may be.
+    </p>
+    <a href="/about/" class="btn btn--outline">Learn More About Us →</a>
+  </div>
+</section>
+
+
+<!-- ========== GREAT LOOP BOOKS PROMO ========== -->
+<section class="feature-strip reveal">
+  <div class="container">
+    <div class="feature-strip__inner">
+      <div class="feature-strip__image">
+        <img src="/assets/images/great-loop-books-promo.jpg" alt="Great Loop Books" loading="lazy">
+      </div>
+      <div class="feature-strip__content">
+        <p class="eyebrow">Sister Site</p>
+        <h2>Planning the Great Loop?</h2>
+        <p>
+          Great Loop Books is your companion for every mile of the journey — from dreaming to 
+          the day you tie off your last dock line. Discover curated reading lists, regional picks, 
+          and books written by a Looper who's living it.
+        </p>
+        <a href="https://greatloopbooks.com" class="btn btn--primary" target="_blank" rel="noopener">
+          Visit Great Loop Books →
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ========== LATEST NEWS ========== -->
+{% assign latest_news = site.news | sort: 'date' | reverse | limit: 3 %}
+{% if latest_news.size > 0 %}
+<section class="section">
+  <div class="container">
+    <div class="section-header reveal">
+      <p class="eyebrow">From the Log</p>
+      <h2>Latest News</h2>
+    </div>
+
+    <div class="news-grid">
+      {% for post in latest_news %}
+        <article class="news-card reveal">
+          <p class="news-card__date">{{ post.date | date: "%B %-d, %Y" }}</p>
+          <h3 class="news-card__title">
+            <a href="{{ post.url | relative_url }}">{{ post.title }}</a>
+          </h3>
+          <p class="news-card__excerpt">{{ post.excerpt | strip_html | truncatewords: 25 }}</p>
+        </article>
+      {% endfor %}
+    </div>
+
+    <div class="text-center mt-3 reveal">
+      <a href="/news/" class="book-link">All News →</a>
+    </div>
+  </div>
+</section>
+{% endif %}
+
+
+<!-- ========== SISTER SITES ========== -->
+<section class="section" style="background:var(--sand);border-top:1px solid var(--rule);">
+  <div class="container">
+    <div class="section-header reveal">
+      <p class="eyebrow">Our Network</p>
+      <h2>More from the Crew</h2>
+      <p>Explore the full family of sites and projects built around life on the water.</p>
+    </div>
+
+    <div class="network-grid">
+      {% assign sites = site.sister_sites %}
+      {% for s in sites %}
+        <a href="{{ s.url }}" class="network-card reveal" target="_blank" rel="noopener">
+          <div class="network-card__icon">
+            {% case s.name %}
+              {% when "Great Loop Books" %}📚
+              {% when "Loop Life Academy" %}⚓
+              {% when "Remote Work Afloat" %}💻
+              {% when "Sailing Fika" %}⛵
+              {% else %}🌊
+            {% endcase %}
+          </div>
+          <div class="network-card__name">{{ s.name }}</div>
+          <p class="network-card__desc">{{ s.description }}</p>
+          <span class="network-card__link">Visit site →</span>
+        </a>
+      {% endfor %}
+    </div>
+  </div>
+</section>

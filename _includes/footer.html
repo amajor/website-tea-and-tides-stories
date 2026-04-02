@@ -1,0 +1,47 @@
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="footer-brand__name">Tea &amp; Tides Stories</div>
+        <p class="footer-brand__desc">Publishing books that fuel curiosity, spark adventure, and bring readers into new worlds—whether on land or at sea.</p>
+        <a href="mailto:{{ site.email }}" class="footer-email">{{ site.email }}</a>
+      </div>
+
+      <div class="footer-col">
+        <p class="footer-col__heading">Navigate</p>
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/about/">About</a></li>
+          <li><a href="/books/">Books</a></li>
+          <li><a href="/authors/">Authors</a></li>
+          <li><a href="/news/">News</a></li>
+          <li><a href="/faqs/">FAQs</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <p class="footer-col__heading">Sister Sites</p>
+        <ul>
+          {% for site in site.sister_sites %}
+          <li><a href="{{ site.url }}" target="_blank" rel="noopener">{{ site.name }}</a></li>
+          {% endfor %}
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <p class="footer-col__heading">Contact</p>
+        <ul>
+          <li><a href="mailto:{{ site.email }}">Email Us</a></li>
+          <li><a href="/projects/">Our Projects</a></li>
+        </ul>
+        <p class="footer-col__heading" style="margin-top:1.5rem;">Location</p>
+        <p style="font-size:0.85rem;color:rgba(245,240,232,0.5);line-height:1.5;">Okemos, MI — and wherever the anchor drops.</p>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>&copy; {{ 'now' | date: "%Y" }} Tea &amp; Tides Stories. All rights reserved.</p>
+      <p>Published with ♡ from aboard <em>SV Fika</em>.</p>
+    </div>
+  </div>
+</footer>

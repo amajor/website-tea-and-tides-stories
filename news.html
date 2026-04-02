@@ -1,0 +1,40 @@
+---
+layout: default
+title: News
+description: Updates, announcements, and stories from Tea & Tides Stories.
+permalink: /news/
+---
+
+<section class="page-hero">
+  <div class="container">
+    <p class="eyebrow">From the Log</p>
+    <h1>News &amp; Updates</h1>
+    <p class="page-hero__sub">Announcements, new releases, and stories from the crew.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container" style="max-width:900px;">
+    {% assign sorted_news = site.news | sort: 'date' | reverse %}
+    {% if sorted_news.size > 0 %}
+      <div style="display:flex;flex-direction:column;gap:3rem;">
+        {% for post in sorted_news %}
+          <article class="reveal" style="border-bottom:1px solid var(--rule);padding-bottom:2.5rem;">
+            <p class="eyebrow" style="margin-bottom:0.5rem;">{{ post.date | date: "%B %-d, %Y" }}</p>
+            <h2 style="margin-bottom:0.75rem;">
+              <a href="{{ post.url | relative_url }}" style="color:var(--ink);transition:color 0.2s;" onmouseover="this.style.color='var(--tide)'" onmouseout="this.style.color='var(--ink)'">
+                {{ post.title }}
+              </a>
+            </h2>
+            <p style="font-family:var(--font-prose);font-size:1.05rem;color:var(--ink-soft);line-height:1.75;margin-bottom:1rem;">
+              {{ post.excerpt | strip_html | truncatewords: 45 }}
+            </p>
+            <a href="{{ post.url | relative_url }}" class="book-link">Read more →</a>
+          </article>
+        {% endfor %}
+      </div>
+    {% else %}
+      <p class="text-center text-muted" style="padding:3rem 0;">No news posts yet — check back soon!</p>
+    {% endif %}
+  </div>
+</section>

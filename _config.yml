@@ -1,0 +1,69 @@
+title: Tea & Tides Stories
+description: Stories that Inspire Adventure & Connection
+url: "https://teaandtidesstories.com"
+baseurl: ""
+
+email: hello@teaandtidesstories.com
+
+# Collections
+collections:
+  books:
+    output: true
+    permalink: /books/:slug/
+  news:
+    output: true
+    permalink: /news/:slug/
+  authors:
+    output: true
+    permalink: /authors/:slug/
+
+# Defaults
+defaults:
+  - scope:
+      path: ""
+      type: books
+    values:
+      layout: book
+  - scope:
+      path: ""
+      type: news
+    values:
+      layout: post
+  - scope:
+      path: ""
+      type: authors
+    values:
+      layout: author
+
+# Build settings
+markdown: kramdown
+plugins:
+  - jekyll-feed
+  - jekyll-seo-tag
+
+# Exclude from build
+exclude:
+  - Gemfile
+  - Gemfile.lock
+  - README.md
+  - node_modules
+  - vendor
+
+# Site network (shown in footer / projects page)
+sister_sites:
+  - name: Great Loop Books
+    url: https://greatloopbooks.com
+    description: Books for every stage of your Great Loop journey
+    logo: /assets/images/logo-great-loop-books.png
+  - name: Loop Life Academy
+    url: https://looplifeacademy.com
+    description: Navigate America's Great Loop with confidence
+    logo: /assets/images/logo-loop-life-academy.png
+  - name: Remote Work Afloat
+    url: https://remoteworkafloat.com
+    description: Build your boat office and thrive on the water
+    logo: /assets/images/logo-remote-work-afloat.png
+  - name: Sailing Fika
+    url: https://svfika.com
+    description: Our family's full-time sailing adventure
+    logo: /assets/images/logo-sailing-fika.png

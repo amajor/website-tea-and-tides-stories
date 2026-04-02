@@ -1,0 +1,40 @@
+---
+layout: default
+---
+<section class="page-hero">
+  <div class="container">
+    <p class="eyebrow">Author</p>
+    <h1>{{ page.name }}</h1>
+    {% if page.tagline %}
+      <p class="page-hero__sub">{{ page.tagline }}</p>
+    {% endif %}
+  </div>
+</section>
+
+<div class="container" style="padding: 4rem 1.5rem;">
+  <div style="display:grid;grid-template-columns:200px 1fr;gap:3rem;align-items:start;max-width:900px;margin:0 auto;">
+    <div>
+      {% if page.photo %}
+        <img src="{{ page.photo | relative_url }}" alt="{{ page.name }}" style="border-radius:50%;width:100%;aspect-ratio:1;object-fit:cover;">
+      {% else %}
+        <div style="border-radius:50%;aspect-ratio:1;background:var(--sand-deep);display:flex;align-items:center;justify-content:center;font-size:3rem;">✍️</div>
+      {% endif %}
+
+      {% if page.website %}<p style="margin-top:1rem;text-align:center;"><a href="{{ page.website }}" class="book-link" target="_blank">Website →</a></p>{% endif %}
+    </div>
+
+    <div class="prose">
+      {{ content }}
+
+      {% assign author_books = site.books | where: "author", page.name %}
+      {% if author_books.size > 0 %}
+        <h2>Books by {{ page.name }}</h2>
+        <div class="books-grid mt-2">
+          {% for book in author_books %}
+            {% include book-card.html book=book %}
+          {% endfor %}
+        </div>
+      {% endif %}
+    </div>
+  </div>
+</div>

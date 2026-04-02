@@ -1,0 +1,45 @@
+---
+layout: default
+title: Authors
+description: Meet the authors behind Tea & Tides Stories.
+permalink: /authors/
+---
+
+<section class="page-hero">
+  <div class="container">
+    <p class="eyebrow">The Writers</p>
+    <h1>Our Authors</h1>
+    <p class="page-hero__sub">The people behind the books — adventurers, cruisers, and storytellers.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div style="display:flex;flex-direction:column;gap:1.5rem;max-width:800px;margin:0 auto;">
+      {% assign sorted_authors = site.authors | sort: 'name' %}
+      {% for author in sorted_authors %}
+        <a href="{{ author.url | relative_url }}" class="author-card reveal">
+          <div class="author-card__photo">
+            {% if author.photo %}
+              <img src="{{ author.photo | relative_url }}" alt="{{ author.name }}" loading="lazy">
+            {% else %}
+              <div style="width:100%;height:100%;display:flex;align-items:center;justify-content:center;background:var(--sand-deep);font-size:2rem;">✍️</div>
+            {% endif %}
+          </div>
+          <div>
+            <h3 class="author-card__name">{{ author.name }}</h3>
+            {% if author.tagline %}<p class="eyebrow" style="margin-top:0.25rem;">{{ author.tagline }}</p>{% endif %}
+            <p class="author-card__bio">{{ author.content | strip_html | truncatewords: 30 }}</p>
+            <p class="book-link" style="margin-top:0.75rem;display:inline-flex;align-items:center;gap:0.3rem;">
+              View profile →
+            </p>
+          </div>
+        </a>
+      {% endfor %}
+    </div>
+
+    {% if site.authors.size == 0 %}
+      <p class="text-center text-muted" style="padding:3rem 0;">Author profiles coming soon.</p>
+    {% endif %}
+  </div>
+</section>
